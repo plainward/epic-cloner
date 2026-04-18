@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<atlassian-plugin key="${atlassian.plugin.key}" name="${project.name}" plugins-version="2">
+  <plugin-info>
+    <description>${project.description}</description>
+    <version>${project.version}</version>
+    <vendor name="${project.organization.name}" url="${project.organization.url}"/>
+    <param name="plugin-icon">images/pluginIcon.png</param>
+    <param name="plugin-logo">images/pluginLogo.png</param>
+    <param name="atlassian-data-center-compatible">true</param>
+  </plugin-info>
+
+  <!-- i18n -->
+  <resource type="i18n" name="i18n" location="epic-cloner"/>
+
+  <!-- Epic Cloner Servlet -->
+  <servlet name="Epic Cloner Servlet" key="epic-cloner-servlet" class="com.plainward.jira.epiccloner.servlet.EpicClonerServlet">
+    <description>Clone Epic with all child issues</description>
+    <url-pattern>/epic-cloner</url-pattern>
+  </servlet>
+
+  <!-- Admin Configuration Servlet -->
+  <servlet name="Epic Cloner Admin" key="epic-cloner-admin-servlet" class="com.plainward.jira.epiccloner.servlet.AdminConfigServlet">
+    <description>Epic Cloner Administration</description>
+    <url-pattern>/epic-cloner-admin</url-pattern>
+  </servlet>
+
+  <!-- Admin Menu -->
+  <web-section name="Epic Cloner" key="epic-cloner-admin-section" location="admin_plugins_menu" weight="200">
+    <label key="epiccloner.admin.section"/>
+  </web-section>
+
+  <web-item name="Epic Cloner Settings" key="epic-cloner-admin-link" section="admin_plugins_menu/epic-cloner-admin-section" weight="10">
+    <label key="epiccloner.admin.settings"/>
+    <link>/plugins/servlet/epic-cloner-admin</link>
+  </web-item>
+
+  <!-- Epic Cloner REST Resource -->
+  <rest name="Epic Cloner Resource" key="epic-cloner-resource" path="/epic-cloner" version="1.0">
+    <description>Epic Cloner REST API</description>
+  </rest>
+
+  <!-- Epic Cloner Web Resources -->
+  <web-resource key="epic-cloner-resources" name="Epic Cloner Web Resources">
+    <dependency>com.atlassian.auiplugin:ajs</dependency>
+    <dependency>com.atlassian.auiplugin:aui-form-validation</dependency>
+    <dependency>com.atlassian.auiplugin:dialog2</dependency>
+    <dependency>com.atlassian.auiplugin:aui-flag</dependency>
+    <dependency>com.atlassian.auiplugin:aui-spinner</dependency>
+    <resource type="download" name="epic-cloner.css" location="/css/epic-cloner.css"/>
+    <resource type="download" name="epic-cloner.js" location="/js/epic-cloner.js"/>
+    <context>epic-cloner</context>
+  </web-resource>
+
+  <!-- Admin Settings Web Resources -->
+  <web-resource key="epic-cloner-admin-resources" name="Epic Cloner Admin Resources">
+    <dependency>com.atlassian.auiplugin:ajs</dependency>
+    <resource type="download" name="admin-config.js" location="/js/admin-config.js"/>
+    <context>epic-cloner-admin</context>
+  </web-resource>
+</atlassian-plugin>

@@ -1,0 +1,68 @@
+<html>
+<head>
+    <title>$i18n.getText("epiccloner.admin.settings") - $i18n.getText("epiccloner.name")</title>
+    <meta name="decorator" content="atl.admin">
+    <meta name="admin.active.section" content="admin_plugins_menu/epic-cloner-admin-section">
+    <meta name="admin.active.tab" content="epic-cloner-admin-link">
+</head>
+<body>
+
+<h2>$i18n.getText("epiccloner.admin.title")</h2>
+<p class="description">$i18n.getText("epiccloner.admin.subtitle")</p>
+
+#if($saved)
+<div class="aui-message aui-message-success">
+    <p class="title"><strong>$i18n.getText("epiccloner.admin.saved")</strong></p>
+</div>
+#end
+
+<form action="" method="post" class="aui top-label">
+    <input type="hidden" name="atl_token" value="$atl_token">
+
+    <h3>$i18n.getText("epiccloner.admin.defaults.title")</h3>
+
+    <fieldset class="group">
+        <div class="checkbox">
+            <input type="checkbox" id="copyComments" name="copyComments"
+                   #if($settings.copyComments) checked="checked" #end />
+            <label for="copyComments">$i18n.getText("epiccloner.admin.copy.comments")</label>
+        </div>
+        <div class="checkbox">
+            <input type="checkbox" id="retainDates" name="retainDates"
+                   #if($settings.retainDates) checked="checked" #end />
+            <label for="retainDates">$i18n.getText("epiccloner.admin.retain.dates")</label>
+        </div>
+        <div class="checkbox">
+            <input type="checkbox" id="copyAttachments" name="copyAttachments"
+                   #if($settings.copyAttachments) checked="checked" #end />
+            <label for="copyAttachments">$i18n.getText("epiccloner.admin.copy.attachments")</label>
+        </div>
+        <div class="checkbox">
+            <input type="checkbox" id="transitionStatus" name="transitionStatus"
+                   #if($settings.transitionStatus) checked="checked" #end />
+            <label for="transitionStatus">$i18n.getText("epiccloner.admin.transition.status")</label>
+        </div>
+    </fieldset>
+
+    <h3>$i18n.getText("epiccloner.admin.advanced.title")</h3>
+
+    <div class="field-group">
+        <label for="excludedFields">$i18n.getText("epiccloner.admin.excluded.fields")</label>
+        <input type="hidden" id="excludedFields" name="excludedFields"
+               value="$!settings.excludedFields" style="width: 100%;" />
+        <div class="description">
+            $i18n.getText("epiccloner.admin.excluded.fields.description")
+        </div>
+    </div>
+
+    <div class="buttons-container">
+        <div class="buttons">
+            <input type="submit" class="aui-button aui-button-primary" value="$i18n.getText("epiccloner.admin.save")" />
+            <a href="$req.contextPath/plugins/servlet/epic-cloner" class="aui-button">$i18n.getText("epiccloner.admin.back")</a>
+        </div>
+    </div>
+
+</form>
+
+</body>
+</html>

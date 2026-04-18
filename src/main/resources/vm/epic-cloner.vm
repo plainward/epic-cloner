@@ -1,0 +1,201 @@
+<html>
+<head>
+    <title>$i18n.getText("epiccloner.title")</title>
+    <meta name="decorator" content="atl.general">
+</head>
+<body class="page-type-admin">
+<div class="content-container">
+
+    <div class="content-body">
+        <h1>$i18n.getText("epiccloner.title")</h1>
+        <p class="description" style="color: #707070; margin-bottom: 20px;">
+            $i18n.getText("epiccloner.subtitle")
+        </p>
+
+        <form class="aui top-fields">
+            <!-- Epic Key Input (Select2 AJAX search) -->
+            <div class="field-group">
+                <label for="epic-key-input">$i18n.getText("epiccloner.epic.key.label")
+                    <span class="aui-icon icon-required">required</span>
+                </label>
+                <input type="hidden" id="epic-key-input" style="width: 400px;"
+                       value="$!preloadEpicKey">
+                <div class="description">$i18n.getText("epiccloner.epic.key.description")</div>
+            </div>
+
+            <!-- Target Project -->
+            <div class="field-group">
+                <label for="target-project">$i18n.getText("epiccloner.target.project.label")</label>
+                <input type="hidden" id="target-project" style="width: 400px;">
+                <div class="description">$i18n.getText("epiccloner.target.project.description")</div>
+            </div>
+        </form>
+
+        <!-- Epic Info Section (hidden initially) -->
+        <div id="epic-info-section" style="display: none; margin-top: 25px;">
+            <div class="aui-message aui-message-info" style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h4 style="margin: 0 0 10px 0;">
+                            <a id="epic-link" href="#" target="_blank" style="font-size: 16px;"></a>
+                            <span id="epic-summary" style="margin-left: 10px; font-weight: normal;"></span>
+                        </h4>
+                        <div style="color: #707070; font-size: 13px;">
+                            <span>$i18n.getText("epiccloner.info.project") <strong id="epic-project"></strong></span> |
+                            <span>$i18n.getText("epiccloner.info.status") <strong id="epic-status"></strong></span> |
+                            <span>$i18n.getText("epiccloner.info.comments") <strong id="epic-comments-count">0</strong></span> |
+                            <span>$i18n.getText("epiccloner.info.attachments") <strong id="epic-attachments-count">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clone Options -->
+            <form class="aui" id="clone-options-form">
+                <fieldset>
+                    <legend><span>$i18n.getText("epiccloner.options.title")</span></legend>
+
+                    <div class="checkbox" style="margin: 10px 0;">
+                        <input type="checkbox" id="copy-comments" class="checkbox" checked>
+                        <label for="copy-comments">$i18n.getText("epiccloner.options.copy.comments")</label>
+                    </div>
+
+                    <div class="checkbox" style="margin: 10px 0 10px 25px;">
+                        <input type="checkbox" id="retain-comment-dates" class="checkbox" checked>
+                        <label for="retain-comment-dates">$i18n.getText("epiccloner.options.retain.dates")</label>
+                        <div class="description" style="margin-left: 0;">$i18n.getText("epiccloner.options.retain.dates.description")</div>
+                    </div>
+
+                    <div class="checkbox" style="margin: 10px 0;">
+                        <input type="checkbox" id="copy-attachments" class="checkbox" checked>
+                        <label for="copy-attachments">$i18n.getText("epiccloner.options.copy.attachments")</label>
+                    </div>
+
+                    <div class="checkbox" style="margin: 10px 0;">
+                        <input type="checkbox" id="transition-to-status" class="checkbox" checked>
+                        <label for="transition-to-status">$i18n.getText("epiccloner.options.transition.status")</label>
+                        <div class="description" style="margin-left: 0;">$i18n.getText("epiccloner.options.transition.status.description")</div>
+                    </div>
+
+                    <div class="checkbox" style="margin: 10px 0;">
+                        <input type="checkbox" id="add-clone-prefix" class="checkbox">
+                        <label for="add-clone-prefix">$i18n.getText("epiccloner.options.clone.prefix")</label>
+                    </div>
+                </fieldset>
+
+                <div class="checkbox" style="margin: 10px 0;">
+                    <input type="checkbox" id="enable-find-replace" class="checkbox">
+                    <label for="enable-find-replace">$i18n.getText("epiccloner.options.find.replace")</label>
+                    <div class="description" style="margin-left: 0;">$i18n.getText("epiccloner.options.find.replace.description")</div>
+                </div>
+                <fieldset id="find-replace-fields" style="margin: 5px 0 0 25px; display: none;">
+                    <div class="field-group">
+                        <label for="summary-find">$i18n.getText("epiccloner.options.find.label")</label>
+                        <input type="text" id="summary-find" class="text medium-long-field" placeholder="$i18n.getText("epiccloner.options.find.placeholder")">
+                    </div>
+                    <div class="field-group">
+                        <label for="summary-replace">$i18n.getText("epiccloner.options.replace.label")</label>
+                        <input type="text" id="summary-replace" class="text medium-long-field" placeholder="$i18n.getText("epiccloner.options.replace.placeholder")">
+                    </div>
+                </fieldset>
+
+            </form>
+
+            <!-- Child Issues Table -->
+            <div style="margin-top: 25px;">
+                <h3>$i18n.getText("epiccloner.issues.title") <span id="issues-count-badge" class="aui-lozenge aui-lozenge-subtle">0</span></h3>
+                <div id="load-error" class="aui-message aui-message-error" style="display:none;"></div>
+                <table class="aui" id="issues-table">
+                    <thead>
+                    <tr>
+                        <th style="width: 100px;">$i18n.getText("epiccloner.issues.key")</th>
+                        <th>$i18n.getText("epiccloner.issues.summary")</th>
+                        <th style="width: 80px;">$i18n.getText("epiccloner.issues.type")</th>
+                        <th style="width: 140px;">$i18n.getText("epiccloner.issues.status")</th>
+                        <th style="width: 120px;">$i18n.getText("epiccloner.issues.assignee")</th>
+                        <th style="width: 60px;">$i18n.getText("epiccloner.issues.subtasks")</th>
+                        <th style="width: 70px;">$i18n.getText("epiccloner.issues.comments")</th>
+                        <th style="width: 80px;">$i18n.getText("epiccloner.issues.attachments")</th>
+                    </tr>
+                    </thead>
+                    <tbody id="issues-body">
+                    <tr><td colspan="8" style="text-align:center; color:#707070;">$i18n.getText("epiccloner.issues.loading")</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Clone Button -->
+            <div style="margin-top: 25px; padding: 15px; background: #f4f5f7; border-radius: 3px;">
+                <button type="button" class="aui-button aui-button-primary" id="clone-btn" disabled>$i18n.getText("epiccloner.clone.button")</button>
+                <span id="clone-summary" style="margin-left: 15px; color: #707070;"></span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Result Modal -->
+<section id="result-modal" class="aui-dialog2 aui-dialog2-medium aui-layer" role="dialog" aria-hidden="true">
+    <header class="aui-dialog2-header" id="result-modal-header">
+        <h2 class="aui-dialog2-header-main" id="result-modal-title">$i18n.getText("epiccloner.result.title")</h2>
+    </header>
+    <div class="aui-dialog2-content" style="padding: 20px;">
+        <div id="result-success-content" style="display: none;">
+            <p style="font-size: 16px; margin-bottom: 20px;">
+                <strong id="result-message"></strong>
+            </p>
+            <div style="background: #f4f5f7; padding: 15px; border-radius: 3px; margin-bottom: 15px;">
+                <p><strong>$i18n.getText("epiccloner.result.cloned.epic")</strong>
+                    <a id="result-epic-link" href="#" target="_blank" class="aui-button aui-button-link"></a>
+                </p>
+            </div>
+            <div style="background: #f4f5f7; padding: 15px; border-radius: 3px;">
+                <p><strong>$i18n.getText("epiccloner.result.cloned.issues")</strong> <span id="result-issues-count">0</span></p>
+                <div id="result-issues-list" style="max-height: 200px; overflow-y: auto; margin-top: 10px;"></div>
+            </div>
+        </div>
+        <div id="result-error-content" style="display: none;">
+            <div class="aui-message aui-message-error">
+                <p><strong>$i18n.getText("epiccloner.result.failed")</strong></p>
+                <div id="result-errors"></div>
+            </div>
+        </div>
+    </div>
+    <footer class="aui-dialog2-footer">
+        <div class="aui-dialog2-footer-actions">
+            <button id="result-close-btn" class="aui-button aui-button-primary">$i18n.getText("epiccloner.result.close")</button>
+        </div>
+    </footer>
+</section>
+
+<!-- Progress Modal -->
+<section id="progress-modal" class="aui-dialog2 aui-dialog2-small aui-layer" role="dialog" aria-hidden="true" data-aui-modal="true">
+    <header class="aui-dialog2-header">
+        <h2 class="aui-dialog2-header-main">$i18n.getText("epiccloner.progress.title")</h2>
+    </header>
+    <div class="aui-dialog2-content" style="padding: 30px; text-align: center;">
+        <aui-spinner size="large"></aui-spinner>
+        <p id="progress-text" style="margin-top: 20px; color: #707070;">$i18n.getText("epiccloner.progress.message")<br>$i18n.getText("epiccloner.progress.large")</p>
+    </div>
+</section>
+
+<!-- Pause Dialog — shown when custom fields fail during cloning -->
+<section id="pause-dialog" class="aui-dialog2 aui-dialog2-medium aui-layer" role="dialog" aria-hidden="true" data-aui-modal="true">
+    <header class="aui-dialog2-header" style="background-color: #f79232;">
+        <h2 class="aui-dialog2-header-main" style="color: white;">
+            <span class="aui-icon aui-icon-small aui-iconfont-warning" style="color: white;"></span>
+            $i18n.getText("epiccloner.pause.title")
+        </h2>
+    </header>
+    <div class="aui-dialog2-content" id="pause-dialog-content" style="padding: 20px;">
+    </div>
+    <footer class="aui-dialog2-footer">
+        <div class="aui-dialog2-footer-actions">
+            <button class="aui-button aui-button-primary" id="pause-continue-btn">$i18n.getText("epiccloner.pause.continue")</button>
+            <button class="aui-button" id="pause-cancel-btn">$i18n.getText("epiccloner.pause.cancel")</button>
+        </div>
+    </footer>
+</section>
+
+</body>
+</html>

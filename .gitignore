@@ -1,0 +1,38 @@
+# Build output
+target/
+*.jar
+*.class
+*.ctxt
+.flattened-pom.xml
+
+# IDE — IntelliJ
+.idea/
+*.iml
+
+# IDE — Eclipse / VS Code Java
+.project
+.classpath
+.settings/
+.factorypath
+
+# IDE — NetBeans
+nbproject/
+nb-configuration.xml
+
+# Logs
+*.log
+
+# Atlassian SDK working directories
+/work/
+/data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+
+# Local configuration
+.env
+.env.local

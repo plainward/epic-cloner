@@ -1,0 +1,88 @@
+/* Epic Cloner Styles */
+
+#epic-cloner-page .content-body {
+    max-width: 1200px;
+}
+
+#epic-key-input {
+    font-family: monospace;
+    font-weight: bold;
+}
+
+#epic-info-section {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#issues-table {
+    margin-top: 10px;
+}
+
+#issues-table th {
+    background-color: #f4f5f7;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+#issues-table td {
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+#issues-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+#clone-btn:disabled {
+    opacity: 0.6;
+}
+
+#clone-summary {
+    font-size: 13px;
+}
+
+/* Checkboxes styling */
+.checkbox label {
+    font-weight: normal;
+}
+
+/* Modal styling */
+#result-modal .aui-dialog2-header {
+    padding: 15px 20px;
+}
+
+#result-modal .aui-dialog2-header-main {
+    margin: 0;
+}
+
+#progress-modal .aui-dialog2-content {
+    min-height: 150px;
+}
+
+/* Issues count badge */
+#issues-count-badge {
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* Issue type lozenges */
+.issue-type-epic { background-color: #904ee2 !important; color: white !important; }
+.issue-type-story { background-color: #63ba3c !important; color: white !important; }
+.issue-type-task { background-color: #4bade8 !important; color: white !important; }
+.issue-type-bug { background-color: #d04437 !important; color: white !important; }
+
+/* Responsive */
+@media (max-width: 1200px) {
+    #issues-table {
+        font-size: 12px;
+    }
+
+    #issues-table th, #issues-table td {
+        padding: 8px 5px;
+    }
+}
