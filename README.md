@@ -57,7 +57,7 @@ Navigate to **Jira Administration > Epic Cloner > Settings** to configure:
 
 ## Requirements
 
-- Jira Server 9.x or Jira Data Center 9.x+ (tested on 9.12.30)
+- Jira Server 9.x or Jira Data Center 9.x (tested on 9.12.30)
 - Java 8+
 
 ## Installation
